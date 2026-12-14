@@ -185,3 +185,14 @@ $('n-in').addEventListener('click', () => { setMode(false); show('auth'); });
 $('n-out').addEventListener('click', async () => { await sb.auth.signOut(); await loadProfile(); show('catalog'); });
 
 loadProfile().then(() => show('catalog'));
+
+/* ---------- Menu à trois barres ---------- */
+function menu(open) {
+  document.body.classList.toggle('menu-open', open);
+  $('burger').setAttribute('aria-expanded', String(open));
+  $('burger').setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+}
+$('burger').addEventListener('click', () => menu(!document.body.classList.contains('menu-open')));
+$('scrim').addEventListener('click', () => menu(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
+$('drawer').addEventListener('click', e => { if (e.target.closest('button, a')) menu(false); });
